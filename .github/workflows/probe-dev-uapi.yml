@@ -1,0 +1,20 @@
+name: Sonde UAPI branche dev
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Lancer la sonde (sans compilation)
+        run: bash probe_dev_uapi.sh
+
+      - name: Upload du rapport
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-dev-uapi-report
+          path: output/
